@@ -1,0 +1,10 @@
+请参考 examples/mcp.txt，examples/mcp-python.txt。初始化一个标准 Python 包仓库，并开发一个通用图像生成 MCP server。 
+
+目标是让 Codex / MCP 客户端具备通用文生图和图像编辑能力，推理代码可以参考examples/inference.py：
+当用户发来生图请求时，server 加载模型，并根据当前机器显存剩余决定是否开启offload，以及使用哪张卡。
+在生成或编辑图像时，server 将需求整理成英文 prompt，生成并返回图片结果。
+
+本仓库需要有 README、.gitignore 和构建配置，确保 python -m build 可用，并验证 MCP tools 能被客户端发现。完成后提交 Git。
+同时请你参考 examples/mcp-codex.txt 在 README 中需要告诉用户如何把 MCP server 和环境变量添加到 config 文件中。
+
+本仓库直接复用 base anaconda 环境。

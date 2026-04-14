@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-imagegen-mcp"
+version = "0.1.0"
+description = "A local MCP server for text-to-image generation and image editing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "Codex" }
+]
+dependencies = [
+  "mcp[cli]>=1.0.0",
+  "modelscope>=1.28.0",
+  "torch>=2.0.0",
+  "Pillow>=10.0.0",
+  "pydantic>=2.0.0",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+local-imagegen-mcp = "local_imagegen_mcp.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
